@@ -1,12 +1,24 @@
 var should = require('should');
 var promisify = require("util").promisify;
 let path = require('path');
-let hljs = require("../../../src/highlight");
+const hljs = require("highlightjs");
+const vm = require("vm");
 const fs = require("fs");
 let hljsDefineShExC = require("../src/shexc");
 
 const readdir = promisify(fs.readdir),
       readFile = promisify(fs.readFile);
+
+describe("ShExC browser bundle", () => {
+    before(() => {
+        const script = fs.readFileSync(path.join(__dirname, "../dist/shexc.min.js"), "utf8");
+        // No CommonJS globals, and no earlier registration to mask a missing one.
+        vm.runInNewContext(script, { hljs });
+    });
+    for (const f of fs.readdirSync(path.join(__dirname, "markup"))
+               .filter(f => !f.includes(".expect.")))
+        markup("shexc", "markup", f);
+});
 
 describe("ShExC default highlighter", () => {
     before(() =>

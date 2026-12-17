@@ -8,7 +8,7 @@
     "style/shexc.css"
   ],
   "scripts": {
-    "minify": "cat  src/shexc.js | minify --js > dist/shexc.min.js",
+    "minify": "node build.js",
     "test": "mocha --reporter spec"
   },
   "repository": {
